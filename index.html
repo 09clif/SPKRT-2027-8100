@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffbf25" />
+    <meta
+      name="description"
+      content="Referensi resep, takaran harian, kode komoditas dan kualitas, serta poin penegasan SPKRT 2027 Provinsi Maluku."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SPKRT 2027" />
+    <link rel="icon" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <title>SPKRT 2027 Maluku · Survei Pola Konsumsi Rumah Tangga</title>
+  </head>
+  <body>
+    <a class="skip" href="#isi">Ke konten utama</a>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="#resep" aria-label="SPKRT 2027 Maluku, halaman resep">
+          <span class="mark"><img src="assets/logo.png" alt="" /></span>
+          <span>SPKRT <b>2027</b></span>
+        </a>
+        <nav aria-label="Menu utama">
+          <a href="#resep" data-page="resep" aria-current="page"><i data-icon="ChefHat"></i>Resep</a>
+          <a href="#hr" data-page="hr"><i data-icon="ShoppingBasket"></i><span>Komoditas HR</span></a>
+          <a href="#bl" data-page="bl"><i data-icon="Package"></i><span>Komoditas BL</span></a>
+          <a href="#poin" data-page="poin"><i data-icon="BookOpenText"></i><span>Poin Penegasan</span></a>
+        </nav>
+        <button class="primary" id="install">
+          <i data-icon="Download"></i><span>Pasang <span class="wide">Aplikasi</span></span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="isi">
+      <section class="hero" aria-labelledby="title">
+        <img src="assets/maluku.webp" alt="" fetchpriority="high" class="scene" />
+        <div class="herocopy">
+          <div class="region"><i data-icon="MapPin"></i> Provinsi Maluku</div>
+          <h1 id="title">Survei Pola Konsumsi<br />Rumah Tangga <em>2027</em></h1>
+          <div id="stats" class="stats"></div>
+        </div>
+      </section>
+      <div id="offline" role="status" hidden>
+        <i data-icon="WifiOff"></i> Anda sedang offline. Data tersedia di perangkat ini.
+      </div>
+      <div id="loading" class="empty">Memuat data SPKRT…</div>
+      <noscript>Aktifkan JavaScript untuk menggunakan aplikasi ini.</noscript>
+      <section class="page" id="resep" aria-label="Resep" hidden>
+        <div class="tools">
+          <div class="search">
+            <i data-icon="Search"></i>
+            <input
+              type="search"
+              id="query"
+              placeholder="Cari resep atau bahan…"
+              aria-label="Cari resep atau bahan"
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <kbd>/</kbd>
+            <button aria-label="Hapus pencarian" class="clear"><i data-icon="X"></i></button>
+          </div>
+          <div class="segment" id="type" role="group" aria-label="Jenis resep">
+            <button data-type="" aria-pressed="true">Semua</button>
+            <button data-type="Makanan" aria-pressed="false"><i data-icon="Utensils"></i>Makanan</button>
+            <button data-type="Minuman" aria-pressed="false"><i data-icon="CupSoda"></i>Minuman</button>
+          </div>
+          <div class="dropdown" id="category"></div>
+          <button id="khas" class="boxbutton" aria-pressed="false"><i data-icon="Star"></i>Khas Maluku</button>
+        </div>
+        <div class="resultshead">
+          <h2>Daftar Resep <span class="count" id="rcount" aria-live="polite"></span></h2>
+          <div class="actions">
+            <button id="saved" class="flat" aria-pressed="false" aria-label="Resep tersimpan">
+              <i data-icon="Bookmark"></i><span>Tersimpan</span>
+            </button>
+            <div class="divider"></div>
+            <div class="dropdown" id="sort"></div>
+            <div class="divider"></div>
+            <div id="view" role="group" aria-label="Tampilan">
+              <button aria-label="Tampilan kisi" aria-pressed="true" data-view="grid">
+                <i data-icon="LayoutGrid"></i>
+              </button>
+              <button aria-label="Tampilan daftar" aria-pressed="false" data-view="rows">
+                <i data-icon="List"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="recipes" class="recipes"></div>
+        <button class="more" id="moreRecipes" hidden>
+          Tampilkan lebih banyak <i data-icon="ChevronDown"></i>
+        </button>
+      </section>
+      <section class="page" id="codes" aria-label="Komoditas" hidden>
+        <div class="tools">
+          <div class="search">
+            <i data-icon="Search"></i>
+            <input
+              type="search"
+              id="codeQuery"
+              placeholder="Cari komoditas, kode, atau kualitas…"
+              aria-label="Cari komoditas, kode, atau kualitas"
+              autocomplete="off"
+            />
+            <kbd>/</kbd><button aria-label="Hapus pencarian" class="clear"><i data-icon="X"></i></button>
+          </div>
+          <div class="dropdown" id="classes"></div>
+        </div>
+        <div class="resultshead">
+          <h2><span id="codeTitle"></span> <span id="ccount" class="count" aria-live="polite"></span></h2>
+          <span class="hint">Pilih komoditas untuk melihat kualitas</span>
+        </div>
+        <div id="codeList" class="table"></div>
+        <button class="more" id="moreCodes" hidden>Tampilkan lebih banyak <i data-icon="ChevronDown"></i></button>
+        <section id="qResults" hidden>
+          <div class="resultshead">
+            <h2>Kualitas yang cocok <span id="qcount" class="count"></span></h2>
+          </div>
+          <div class="table" id="qualityList"></div>
+          <button class="more" id="moreQuality" hidden>
+            Tampilkan lebih banyak <i data-icon="ChevronDown"></i>
+          </button>
+        </section>
+        <p class="help">
+          <i data-icon="Info"></i>Ketuk kode untuk menyalin. Kode komoditas terdiri dari 7 digit. Tiga digit
+          kualitas melengkapinya menjadi 10 digit.
+        </p>
+      </section>
+      <section class="page" id="poin" aria-label="Poin penegasan" hidden>
+        <div class="tools">
+          <div class="search">
+            <i data-icon="Search"></i>
+            <input
+              type="search"
+              id="pointQuery"
+              placeholder="Cari poin, nomor, atau kata kunci…"
+              aria-label="Cari poin penegasan"
+              autocomplete="off"
+            />
+            <kbd>/</kbd><button aria-label="Hapus pencarian" class="clear"><i data-icon="X"></i></button>
+          </div>
+          <div class="segment" id="sections" role="group" aria-label="Bagian"></div>
+        </div>
+        <div class="resultshead">
+          <h2>Poin Penegasan <span id="pcount" class="count" aria-live="polite"></span></h2>
+        </div>
+        <div id="points"></div>
+      </section>
+      <footer>SPKRT 2027 <span>·</span> Provinsi Maluku</footer>
+    </main>
+    <button class="top" aria-label="Kembali ke atas" hidden><i data-icon="ArrowUp"></i></button>
+    <dialog id="detail" aria-labelledby="dialogTitle"></dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
